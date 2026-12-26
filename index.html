@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <main class="page">
@@ -52,7 +52,7 @@
       </article>
 
       <article class="paper">
-        <a class="thumb" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=aoc3OaQAAAAJ&amp;citation_for_view=aoc3OaQAAAAJ:u-x6o8ySG0sC"><img src="assets/grace-fo.jpg" width="270" height="124" alt="Artist’s concept of the two GRACE-FO satellites orbiting Earth, linked by a ranging beam"></a>
+        <a class="thumb" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=aoc3OaQAAAAJ&amp;citation_for_view=aoc3OaQAAAAJ:u-x6o8ySG0sC"><img src="assets/grace-fo.jpg" width="270" height="124" alt="Artist’s concept of the two GRACE-FO satellites orbiting Earth, linked by a ranging beam"><video src="assets/grace-fo.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></a>
         <div class="paper-body">
           <a class="papertitle" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=aoc3OaQAAAAJ&amp;citation_for_view=aoc3OaQAAAAJ:u-x6o8ySG0sC">Mass Loss Estimation of Polar Ice Sheets and Global Sea Level Change Projection Using GRACE/GRACE-FO Data</a><br>
           James Zhang, Catherine Tu, Karis Wilson, Maria Cruz, Sophie Mao, <strong>Kevin Li</strong><br>
@@ -64,8 +64,26 @@
 
     <footer>
       Design inspired by <a href="https://jonbarron.info/">Dr. Jon Barron</a>'s website<br>
-      GRACE-FO image: <a href="https://images.nasa.gov/details/PIA22441">NASA/JPL-Caltech</a>
+      GRACE-FO <a href="https://images.nasa.gov/details/PIA22441">image</a> and <a href="https://grace.jpl.nasa.gov/resources/40/grace-fo-from-range-observations-to-global-mass-change/">animation</a>: NASA/JPL-Caltech
     </footer>
   </main>
+  <script>
+    // Live thumbnails: the picture turns into a looping clip while the paper is hovered.
+    // Touch screens have no hover, so there the clip plays while it is on screen.
+    const canHover = matchMedia('(hover: hover)').matches;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const video of document.querySelectorAll('.thumb video')) {
+      const paper = video.closest('.paper');
+      const play = () => video.play().catch(() => {});
+      const stop = () => { video.pause(); video.classList.remove('live'); };
+      video.addEventListener('playing', () => video.classList.add('live'));
+      if (canHover) {
+        paper.addEventListener('mouseenter', play);
+        paper.addEventListener('mouseleave', stop);
+      } else if (!calm) {
+        new IntersectionObserver(([e]) => e.isIntersecting ? play() : stop(), { threshold: 0.6 }).observe(video);
+      }
+    }
+  </script>
 </body>
 </html>
