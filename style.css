@@ -36,10 +36,6 @@ strong { font-weight: 700; }
   background: #eef1f4; color: #9aa3ad; font-size: 44px; letter-spacing: 2px;
 }
 
-/* Affiliation logos */
-.logo-row { display: flex; justify-content: center; align-items: center; gap: 72px; padding: 16px 0 24px; }
-.logo-row img { height: 56px; width: auto; display: block; }
-
 /* Sections */
 h2 { font-size: 22px; font-weight: 400; margin: 24px 0 12px; }
 
@@ -61,7 +57,6 @@ footer { text-align: right; font-size: 12px; color: var(--muted); padding-top: 3
   .social-links a { padding: 0 8px; }
   .intro-row { flex-direction: column-reverse; gap: 20px; padding: 24px 0 8px; }
   .intro-bio { text-align: left; }
-  .logo-row { gap: 48px; }
   .paper { flex-direction: column; align-items: flex-start; gap: 12px; }
   .thumb { width: 100%; height: 90px; }
 }
