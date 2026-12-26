@@ -1,0 +1,67 @@
+:root {
+  --link: #1772d0;
+  --link-hover: #f09228;
+  --muted: #777;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font: 400 14px/1.35 Lato, Verdana, Helvetica, sans-serif;
+}
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { color: var(--link-hover); }
+strong { font-weight: 700; }
+
+.page { max-width: 800px; margin: 0 auto; padding: 0 20px 40px; }
+
+/* Header */
+.intro-header { text-align: center; padding-top: 28px; }
+.name { font-size: 32px; font-weight: 400; margin: 0 0 14px; }
+.social-links { margin: 0; }
+.social-links a { display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; }
+.social-links a + a { border-left: 1px solid #bbb; }
+.social-links svg { width: 16px; height: 16px; }
+
+/* Bio and photo */
+.intro-row { display: flex; align-items: center; gap: 36px; padding: 28px 20px 8px; }
+.intro-bio { flex: 1; text-align: justify; }
+.intro-bio p { margin: 0 0 14px; }
+.intro-photo { flex: none; }
+.intro-photo img, .photo-placeholder { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; display: block; }
+.photo-placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background: #eef1f4; color: #9aa3ad; font-size: 44px; letter-spacing: 2px;
+}
+
+/* Affiliation logos */
+.logo-row { display: flex; justify-content: center; align-items: center; gap: 72px; padding: 16px 0 24px; }
+.logo-row img { height: 56px; width: auto; display: block; }
+
+/* Sections */
+h2 { font-size: 22px; font-weight: 400; margin: 24px 0 12px; }
+
+/* Research and project rows */
+.paper { display: flex; align-items: center; gap: 32px; padding: 20px 0; }
+.thumb {
+  flex: none; width: 160px; height: 120px;
+  display: flex; align-items: center; justify-content: center;
+  background: #f3f5f7; border: 1px solid #e3e7eb; color: #5b6570;
+  font-family: Consolas, Menlo, monospace; font-size: 18px;
+}
+.paper-body p { margin: 8px 0 0; }
+.papertitle { font-weight: 700; color: var(--link); }
+.note { color: var(--muted); }
+
+footer { text-align: right; font-size: 12px; color: var(--muted); padding-top: 32px; }
+
+@media (max-width: 600px) {
+  .social-links a { padding: 0 8px; }
+  .intro-row { flex-direction: column-reverse; gap: 20px; padding: 24px 0 8px; }
+  .intro-bio { text-align: left; }
+  .logo-row { gap: 48px; }
+  .paper { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .thumb { width: 100%; height: 90px; }
+}
