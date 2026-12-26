@@ -48,6 +48,11 @@ h2 { font-size: 22px; font-weight: 400; margin: 24px 0 12px; }
 .paper-body p { margin: 8px 0 0; }
 .papertitle { font-weight: 700; }
 
+/* Miscellanea: a colored label next to a list of links */
+.misc-row { display: flex; align-items: center; gap: 32px; padding: 12px 0; line-height: 1.5; }
+.misc-badge { flex: none; width: 270px; text-align: center; }
+.misc-badge span { display: inline-block; padding: 16px 24px; border-radius: 10px; font-size: 20px; line-height: 1.2; }
+
 footer { text-align: right; font-size: 12px; color: var(--muted); padding-top: 32px; }
 
 @media (max-width: 600px) {
@@ -56,6 +61,8 @@ footer { text-align: right; font-size: 12px; color: var(--muted); padding-top: 3
   .intro-bio { text-align: left; }
   .paper { flex-direction: column; align-items: flex-start; gap: 12px; }
   .thumb { width: 100%; }
+  .misc-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .misc-badge { width: auto; }
 }
 @media (max-width: 480px) {
   /* Four links do not fit on one line, so show them two by two. */
