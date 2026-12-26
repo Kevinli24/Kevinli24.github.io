@@ -41,12 +41,8 @@ h2 { font-size: 22px; font-weight: 400; margin: 24px 0 12px; }
 
 /* Research and project rows */
 .paper { display: flex; align-items: center; gap: 32px; padding: 20px 0; }
-.thumb {
-  flex: none; width: 160px; height: 120px;
-  display: flex; align-items: center; justify-content: center;
-  background: #f3f5f7; border: 1px solid #e3e7eb; color: #5b6570;
-  font-family: Consolas, Menlo, monospace; font-size: 18px;
-}
+.thumb { flex: none; width: 270px; }
+.thumb img { display: block; width: 100%; height: auto; }
 .paper-body p { margin: 8px 0 0; }
 .papertitle { font-weight: 700; }
 
@@ -57,5 +53,5 @@ footer { text-align: right; font-size: 12px; color: var(--muted); padding-top: 3
   .intro-row { flex-direction: column-reverse; gap: 20px; padding: 24px 0 8px; }
   .intro-bio { text-align: left; }
   .paper { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .thumb { width: 100%; height: 90px; }
+  .thumb { width: 100%; }
 }
