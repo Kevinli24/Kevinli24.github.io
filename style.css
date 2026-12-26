@@ -28,6 +28,7 @@ strong { font-weight: 700; }
 
 /* Sections */
 h2 { font-size: 22px; font-weight: 400; margin: 24px 0 12px; }
+.section-intro { margin: 0; }
 
 /* Research and project rows */
 .paper { display: flex; align-items: center; gap: 32px; padding: 20px 0; }
